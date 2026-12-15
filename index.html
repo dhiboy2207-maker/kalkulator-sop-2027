@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#0B1320">
+  <title>Kalkulator Kalori &amp; Makro V5 — Sains Otot Praktis Edisi 2027</title>
+  <style>
+    :root {
+      --navy: #0B1320;
+      --navy-2: #162235;
+      --teal: #007C99;
+      --cyan: #00B4D8;
+      --ice: #EBF5F9;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --text: #111827;
+      --muted: #475569;
+      --border: #CBD5E1;
+      --warn-bg: #FEF2F2;
+      --warn-bd: #DC2626;
+      --warn-tx: #991B1B;
+      --ok-bg: #ECFDF5;
+      --ok-tx: #166534;
+      --amber-bg: #FFFBEB;
+      --amber-bd: #D97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #FFFFFF;
+      padding: 18px 16px 20px;
+      border-bottom: 4px solid var(--cyan);
+    }
+    .header-inner { max-width: 720px; margin: 0 auto; }
+    .kicker {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--cyan); margin-bottom: 4px;
+    }
+    h1 { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.2; }
+    .subtitle { margin: 6px 0 0; font-size: 12.5px; color: #CBD5E1; }
+    main { max-width: 720px; margin: 0 auto; padding: 14px 12px 36px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px; margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(11, 19, 32, 0.06);
+    }
+    .sec-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--navy); color: #FFFFFF; padding: 8px 12px;
+      border-radius: 6px; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .sec-bar.teal { background: var(--teal); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 440px) { .form-grid { grid-template-columns: 1fr; } }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .field .hint { font-weight: 400; color: var(--muted); font-size: 11px; }
+    .field input, .field select {
+      width: 100%; padding: 11px 12px; font-size: 15px; font-weight: 700;
+      color: #1E3A8A; background: #EFF6FF; border: 2px solid #93C5FD;
+      border-radius: 8px; outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--teal); box-shadow: 0 0 0 3px rgba(0, 124, 153, 0.16); background: #FFFFFF;
+    }
+    .btn-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    button {
+      flex: 1; min-width: 140px; padding: 11px 14px; border-radius: 8px;
+      font-size: 13px; font-weight: 700; cursor: pointer; border: none;
+      transition: transform 0.08s, opacity 0.15s;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary { background: var(--teal); color: #FFFFFF; }
+    .btn-secondary { background: #E2E8F0; color: var(--navy); }
+    .btn-primary:hover { opacity: 0.94; }
+    .btn-secondary:hover { background: #CBD5E1; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    @media (max-width: 480px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi-box { background: var(--ice); border-top: 3px solid var(--teal); border-radius: 7px; padding: 10px; }
+    .kpi-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .kpi-val { font-size: 18px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-tx); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-tx); }
+    .alert-box {
+      background: var(--warn-bg); border-left: 4px solid var(--warn-bd); color: var(--warn-tx);
+      padding: 10px 12px; border-radius: 6px; font-size: 12.5px; margin-bottom: 10px; display: none;
+    }
+    .scenario-card {
+      border: 1px solid var(--border); border-left: 4px solid var(--teal);
+      border-radius: 8px; padding: 12px; margin-bottom: 10px; background: #FFFFFF;
+    }
+    .scenario-card.navy { border-left-color: var(--navy); }
+    .scenario-card.warn { border-left-color: var(--warn-bd); background: var(--warn-bg); }
+    .sc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .sc-title { font-size: 13.5px; font-weight: 800; color: var(--navy); }
+    .sc-kcal { font-size: 17px; font-weight: 900; color: var(--teal); }
+    .macro-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 6px; }
+    .pill { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 7px 6px; text-align: center; }
+    .pill-lbl { font-size: 10.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .pill-val { font-size: 14.5px; font-weight: 800; color: var(--navy); margin-top: 1px; }
+    .sc-note { font-size: 11.5px; color: var(--muted); margin: 0; }
+    .rounding-note {
+      font-size: 11.5px; color: var(--muted); background: #F8FAFC;
+      border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px 10px; margin-top: 6px;
+    }
+    .assumptions-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .assumptions-list li {
+      font-size: 11.5px; background: var(--ice); color: var(--navy);
+      padding: 4px 8px; border-radius: 5px; font-weight: 600;
+    }
+    .disclaimer {
+      background: var(--amber-bg); border-left: 4px solid var(--amber-bd);
+      border-radius: 6px; padding: 11px 12px; font-size: 12px; color: #374151;
+    }
+    .disclaimer strong { color: #78350F; }
+    details summary { cursor: pointer; font-weight: 700; font-size: 13px; color: var(--teal); padding: 4px 0; }
+    .ref-list { padding-left: 18px; margin: 8px 0 0; font-size: 11.5px; color: #334155; }
+    .ref-list li { margin-bottom: 6px; }
+    .ref-list a { color: var(--teal); word-break: break-word; }
+    .toast {
+      position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(20px);
+      background: var(--navy); color: #FFFFFF; padding: 10px 16px; border-radius: 8px;
+      font-size: 13px; font-weight: 600; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    footer { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="kicker">Sains Otot Praktis &nbsp;/&nbsp; Performance Lab Fitness</div>
+      <h1>Kalkulator Kalori &amp; Makronutrien V5</h1>
+      <p class="subtitle">Edisi Digital 2027 (Selaras E-Book Final v5) &nbsp;&bull;&nbsp; Coach Dhiboy (Ammyka Dhiboy Faradipa)</p>
+    </div>
+  </header>
+  <main>
+    <section class="card">
+      <div class="sec-bar"><span>01 / Input Data Individu</span><span>4 Isian Utama</span></div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="sex">Jenis Kelamin</label>
+          <select id="sex"><option value="L" selected>Laki-laki (L)</option><option value="P">Perempuan (P)</option></select>
+        </div>
+        <div class="field">
+          <label for="bb">Berat Badan <span class="hint">(35–200 kg)</span></label>
+          <input id="bb" type="number" inputmode="decimal" min="35" max="200" step="0.5" value="70">
+        </div>
+        <div class="field">
+          <label for="tb">Tinggi Badan <span class="hint">(130–220 cm)</span></label>
+          <input id="tb" type="number" inputmode="decimal" min="130" max="220" step="0.5" value="172">
+        </div>
+        <div class="field">
+          <label for="age">Usia <span class="hint">(18–80 tahun)</span></label>
+          <input id="age" type="number" inputmode="numeric" min="18" max="80" step="1" value="25">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-primary" id="btnCopy">Salin Ringkasan Hasil</button>
+        <button type="button" class="btn-secondary" id="btnReset">Reset Profil Contoh (70 kg)</button>
+      </div>
+    </section>
+    <div id="validationAlert" class="alert-box"></div>
+    <section class="card" id="resultSection">
+      <div class="sec-bar teal"><span>Ringkasan Metabolik &amp; Pengaman Klinis</span><span id="safetyBadge" class="badge badge-ok">AMAN</span></div>
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kpi-label">REE (Mifflin–St Jeor)</div><div class="kpi-val" id="outREE">1.655,0 kkal</div><div class="kpi-sub">Energi istirahat estimasi</div></div>
+        <div class="kpi-box"><div class="kpi-label">TDEE Estimasi (&times;1,55)</div><div class="kpi-val" id="outTDEE">2.565,25 kkal</div><div class="kpi-sub">Aktivitas moderat terkunci</div></div>
+        <div class="kpi-box"><div class="kpi-label">Indeks Massa Tubuh</div><div class="kpi-val" id="outIMT">23,66 kg/m&sup2;</div><div class="kpi-sub" id="outIMTLabel">Normal (18,5–24,9)</div></div>
+      </div>
+      <div class="scenario-card navy">
+        <div class="sc-head"><div class="sc-title">02 / Pemeliharaan &amp; Rekomposisi</div><div class="sc-kcal" id="scMaintKcal">2.565 kkal/hari</div></div>
+        <div class="macro-pills">
+          <div class="pill"><div class="pill-lbl">Protein</div><div class="pill-val" id="scMaintP">126,0 g</div></div>
+          <div class="pill"><div class="pill-lbl">Lemak</div><div class="pill-val" id="scMaintF">71,3 g</div></div>
+          <div class="pill"><div class="pill-lbl">Karbohidrat</div><div class="pill-val" id="scMaintC">355,0 g</div></div>
+        </div>
+        <p class="sc-note">Sekitar estimasi TDEE. Cocok untuk menjaga berat atau mendukung rekomposisi tubuh bersama latihan resistensi progresif (Barakat et al., 2020).</p>
+      </div>
+      <div class="scenario-card">
+        <div class="sc-head"><div class="sc-title">03 / Lean Bulking (+5% TDEE)</div><div class="sc-kcal" id="scBulkKcal">2.694 kkal/hari</div></div>
+        <div class="macro-pills">
+          <div class="pill"><div class="pill-lbl">Protein</div><div class="pill-val" id="scBulkP">126,0 g</div></div>
+          <div class="pill"><div class="pill-lbl">Lemak</div><div class="pill-val" id="scBulkF">74,8 g</div></div>
+          <div class="pill"><div class="pill-lbl">Karbohidrat</div><div class="pill-val" id="scBulkC">379,0 g</div></div>
+        </div>
+        <p class="sc-note">Surplus kecil +5% TDEE sebagai titik awal untuk meminimalkan kenaikan lemak berlebih (Helms et al., 2023).</p>
+      </div>
+      <div class="scenario-card" id="scCutCard">
+        <div class="sc-head"><div class="sc-title">04 / Cutting (&minus;10% TDEE, maks. 500 kkal)</div><div class="sc-kcal" id="scCutKcal">2.309 kkal/hari</div></div>
+        <div class="macro-pills" id="scCutPills">
+          <div class="pill"><div class="pill-lbl">Protein</div><div class="pill-val" id="scCutP">126,0 g</div></div>
+          <div class="pill"><div class="pill-lbl">Lemak</div><div class="pill-val" id="scCutF">64,1 g</div></div>
+          <div class="pill"><div class="pill-lbl">Karbohidrat</div><div class="pill-val" id="scCutC">306,9 g</div></div>
+        </div>
+        <p class="sc-note" id="scCutNote">Defisit moderat &minus;10% TDEE dengan batas pengaman atas 500 kkal/hari untuk membantu menjaga massa bebas lemak (Murphy &amp; Koehler, 2022).</p>
+      </div>
+      <div class="rounding-note">
+        <strong>Catatan pembulatan:</strong> angka gram dihitung dari nilai energi sebelum pembulatan dan ditampilkan 1 desimal, sehingga selisih &plusmn;0,5–0,8 kkal saat dikalikan ulang berasal dari pembulatan tampilan. Pilih satu metode (kkal tetap atau persentase TDEE); jangan menjumlahkan keduanya.
+      </div>
+    </section>
+    <section class="card">
+      <div class="sec-bar"><span>Asumsi Terkunci &amp; Batas Panduan</span><span>Edisi Digital 2027</span></div>
+      <ul class="assumptions-list" style="margin-bottom:12px;">
+        <li>Faktor Aktivitas: 1,55</li><li>Protein: 1,8 g/kg BB</li><li>Lemak: 25% Energi</li>
+        <li>Karbohidrat: Sisa Energi (4 kkal/g)</li><li>Surplus: +5% TDEE</li><li>Defisit: &minus;10% (maks. 500 kkal)</li>
+        <li>Pengaman: IMT &ge; 18,5 &amp; Target &ge; REE</li>
+      </ul>
+      <div class="disclaimer">
+        <strong>Penafian Medis (Dewasa Sehat):</strong> Kalkulator ini adalah alat bantu edukasi kebugaran umum bagi orang dewasa sehat (18–80 tahun), bukan diagnosis medis, terapi, atau resep diet klinis. Tidak ditujukan untuk kondisi kehamilan, menyusui, anak/remaja, riwayat gangguan makan, atau penyakit kronis/penggunaan obat tertentu. Evaluasi tren berat rata-rata mingguan, lingkar pinggang, performa, dan pemulihan selama 2–3 minggu sebelum menyesuaikan target energi.
+      </div>
+      <details style="margin-top:10px;">
+        <summary>Lihat 7 Rujukan Ilmiah Terverifikasi (APA 7)</summary>
+        <ol class="ref-list">
+          <li>Barakat, C., Pearson, J., Escalante, G., Campbell, B., &amp; De Souza, E. O. (2020). Body recomposition: Can trained individuals build muscle and lose fat at the same time? <em>Strength and Conditioning Journal</em>, 42(5), 7–21. <a href="https://doi.org/10.1519/SSC.0000000000000584" target="_blank" rel="noopener">https://doi.org/10.1519/SSC.0000000000000584</a></li>
+          <li>FAO/WHO/UNU. (2004). <em>Human energy requirements: Report of a Joint FAO/WHO/UNU Expert Consultation</em>. FAO Food and Nutrition Technical Report Series 1.</li>
+          <li>Helms, E. R., Spence, A.-J., Sousa, C., Kreiger, J., Taylor, S., Oranchuk, D. J., Dieter, B. P., &amp; Watkins, C. M. (2023). Effect of small and large energy surpluses on strength, muscle, and skinfold thickness in resistance-trained individuals. <em>Sports Medicine - Open</em>, 9(1), Article 102. <a href="https://doi.org/10.1186/s40798-023-00651-y" target="_blank" rel="noopener">https://doi.org/10.1186/s40798-023-00651-y</a></li>
+          <li>Iraki, J., Fitschen, P., Espinar, S., &amp; Helms, E. (2019). Nutrition recommendations for bodybuilders in the off-season: A narrative review. <em>Sports</em>, 7(7), Article 154. <a href="https://doi.org/10.3390/sports7070154" target="_blank" rel="noopener">https://doi.org/10.3390/sports7070154</a></li>
+          <li>Mifflin, M. D., St Jeor, S. T., Hill, L. A., Scott, B. J., Daugherty, S. A., &amp; Koh, Y. O. (1990). A new predictive equation for resting energy expenditure in healthy individuals. <em>The American Journal of Clinical Nutrition</em>, 51(2), 241–247. <a href="https://doi.org/10.1093/ajcn/51.2.241" target="_blank" rel="noopener">https://doi.org/10.1093/ajcn/51.2.241</a></li>
+          <li>Morton, R. W., Murphy, K. T., McKellar, S. R., Schoenfeld, B. J., Henselmans, M., Helms, E., Aragon, A. A., Devries, M. C., Banfield, L., Krieger, J. W., &amp; Phillips, S. M. (2018). A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults. <em>British Journal of Sports Medicine</em>, 52(6), 376–384. <a href="https://doi.org/10.1136/bjsports-2017-097608" target="_blank" rel="noopener">https://doi.org/10.1136/bjsports-2017-097608</a></li>
+          <li>Murphy, C., &amp; Koehler, K. (2022). Energy deficiency impairs resistance training gains in lean mass but not strength: A meta-analysis and meta-regression. <em>Scandinavian Journal of Medicine &amp; Science in Sports</em>, 32(1), 125–137. <a href="https://doi.org/10.1111/sms.14075" target="_blank" rel="noopener">https://doi.org/10.1111/sms.14075</a></li>
+        </ol>
+      </details>
+    </section>
+    <footer>&copy; 2027 Ammyka Dhiboy Faradipa (Coach Dhiboy) &bull; Sains Otot Praktis: Dari Jurnal ke Gym Floor</footer>
+  </main>
+  <div id="toast" class="toast">Ringkasan berhasil disalin!</div>
+  <script>
+    (function () {
+      const LOCK = { activity: 1.55, proteinPerKg: 1.8, fatPct: 0.25, surplusPct: 0.05, deficitPct: 0.10, maxDeficitKcal: 500, minBmiForCut: 18.5 };
+      const elSex = document.getElementById("sex"), elBb = document.getElementById("bb"), elTb = document.getElementById("tb"), elAge = document.getElementById("age");
+      const elAlert = document.getElementById("validationAlert"), elRes = document.getElementById("resultSection"), elToast = document.getElementById("toast");
+      let lastSummaryText = "";
+      function roundHalfUp(val, decimals) { const f = Math.pow(10, decimals); return Math.round((val + Number.EPSILON) * f) / f; }
+      function fmtID(val, decimals) { return roundHalfUp(val, decimals).toLocaleString("id-ID", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }); }
+      function calcScenario(kcalExact, bb) {
+        return {
+          kcalExact, kcalRound: roundHalfUp(kcalExact, 0), prot: roundHalfUp(bb * LOCK.proteinPerKg, 1),
+          fat: roundHalfUp((kcalExact * LOCK.fatPct) / 9, 1), carb: roundHalfUp((kcalExact - (bb * LOCK.proteinPerKg * 4) - (kcalExact * LOCK.fatPct)) / 4, 1)
+        };
+      }
+      function bmiCategory(bmi) {
+        if (bmi < 18.5) return "Berat badan kurang (<18,5)";
+        if (bmi < 25.0) return "Normal (18,5–24,9)";
+        if (bmi < 30.0) return "Berlebih (25,0–29,9)";
+        return "Obesitas (>=30,0)";
+      }
+      function update() {
+        const sex = elSex.value, bb = parseFloat(elBb.value), tb = parseFloat(elTb.value), age = parseFloat(elAge.value);
+        const errors = [];
+        if (isNaN(bb) || bb < 35 || bb > 200) errors.push("Berat badan harus antara 35–200 kg.");
+        if (isNaN(tb) || tb < 130 || tb > 220) errors.push("Tinggi badan harus antara 130–220 cm.");
+        if (isNaN(age) || age < 18 || age > 80) errors.push("Usia dewasa harus antara 18–80 tahun.");
+        if (errors.length > 0) {
+          elAlert.innerHTML = "<strong>Periksa Input:</strong> " + errors.join(" "); elAlert.style.display = "block";
+          elRes.style.opacity = "0.45"; lastSummaryText = ""; return;
+        }
+        elAlert.style.display = "none"; elRes.style.opacity = "1";
+        const ree = (10 * bb) + (6.25 * tb) - (5 * age) + (sex === "L" ? 5 : -161);
+        const tdee = ree * LOCK.activity, bmi = bb / Math.pow(tb / 100, 2);
+        const maint = calcScenario(tdee, bb), bulk = calcScenario(tdee * (1 + LOCK.surplusPct), bb);
+        const defKcal = Math.min(tdee * LOCK.deficitPct, LOCK.maxDeficitKcal), cutExact = tdee - defKcal;
+        const cutAllowed = (bmi >= LOCK.minBmiForCut) && (cutExact >= ree), cut = calcScenario(cutExact, bb);
+        document.getElementById("outREE").textContent = fmtID(ree, 1) + " kkal";
+        document.getElementById("outTDEE").textContent = fmtID(tdee, 2) + " kkal";
+        document.getElementById("outIMT").textContent = fmtID(bmi, 2) + " kg/m\u00B2";
+        document.getElementById("outIMTLabel").textContent = bmiCategory(bmi);
+        document.getElementById("scMaintKcal").textContent = fmtID(maint.kcalRound, 0) + " kkal/hari";
+        document.getElementById("scMaintP").textContent = fmtID(maint.prot, 1) + " g";
+        document.getElementById("scMaintF").textContent = fmtID(maint.fat, 1) + " g";
+        document.getElementById("scMaintC").textContent = fmtID(maint.carb, 1) + " g";
+        document.getElementById("scBulkKcal").textContent = fmtID(bulk.kcalRound, 0) + " kkal/hari";
+        document.getElementById("scBulkP").textContent = fmtID(bulk.prot, 1) + " g";
+        document.getElementById("scBulkF").textContent = fmtID(bulk.fat, 1) + " g";
+        document.getElementById("scBulkC").textContent = fmtID(bulk.carb, 1) + " g";
+        const cutCard = document.getElementById("scCutCard"), cutPills = document.getElementById("scCutPills"), cutNote = document.getElementById("scCutNote"), badge = document.getElementById("safetyBadge");
+        if (cutAllowed) {
+          cutCard.classList.remove("warn"); cutPills.style.display = "grid"; badge.className = "badge badge-ok"; badge.textContent = "CUTTING TERSEDIA";
+          document.getElementById("scCutKcal").textContent = fmtID(cut.kcalRound, 0) + " kkal/hari";
+          document.getElementById("scCutP").textContent = fmtID(cut.prot, 1) + " g";
+          document.getElementById("scCutF").textContent = fmtID(cut.fat, 1) + " g";
+          document.getElementById("scCutC").textContent = fmtID(cut.carb, 1) + " g";
+          cutNote.textContent = "Defisit moderat \u221210% TDEE dengan batas pengaman atas 500 kkal/hari untuk membantu menjaga massa bebas lemak (Murphy & Koehler, 2022).";
+        } else {
+          cutCard.classList.add("warn"); cutPills.style.display = "none"; badge.className = "badge badge-warn";
+          const reason = bmi < LOCK.minBmiForCut ? "IMT < 18,5" : "Target < REE";
+          badge.textContent = "CUTTING DITAHAN (" + reason + ")";
+          document.getElementById("scCutKcal").textContent = "Disembunyikan (" + reason + ")";
+          cutNote.textContent = "Pengaman klinis aktif: skenario cutting disembunyikan karena " + (bmi < LOCK.minBmiForCut ? "IMT berada di bawah 18,5 kg/m\u00B2." : "target defisit jatuh di bawah REE.") + " Fokuslah pada pemeliharaan atau surplus bertahap dan konsultasikan dengan tenaga kesehatan bila perlu.";
+        }
+        const sexLabel = sex === "L" ? "Laki-laki" : "Perempuan";
+        const cutLine = cutAllowed ? "- Cutting (-10% maks 500): " + fmtID(cut.kcalRound, 0) + " kkal | P " + fmtID(cut.prot, 1) + " g | L " + fmtID(cut.fat, 1) + " g | K " + fmtID(cut.carb, 1) + " g" : "- Cutting: Disembunyikan otomatis (" + (bmi < LOCK.minBmiForCut ? "IMT < 18,5" : "Target < REE") + ")";
+        lastSummaryText = [
+          "SAINS OTOT PRAKTIS EDISI 2027 — RINGKASAN KALKULATOR V5",
+          "Profil: " + sexLabel + ", " + bb + " kg, " + tb + " cm, " + age + " tahun",
+          "REE: " + fmtID(ree, 1) + " kkal | TDEE (x1,55): " + fmtID(tdee, 2) + " kkal | IMT: " + fmtID(bmi, 2) + " (" + bmiCategory(bmi) + ")",
+          "",
+          "- Pemeliharaan & Rekomposisi: " + fmtID(maint.kcalRound, 0) + " kkal | P " + fmtID(maint.prot, 1) + " g | L " + fmtID(maint.fat, 1) + " g | K " + fmtID(maint.carb, 1) + " g",
+          "- Lean Bulking (+5%): " + fmtID(bulk.kcalRound, 0) + " kkal | P " + fmtID(bulk.prot, 1) + " g | L " + fmtID(bulk.fat, 1) + " g | K " + fmtID(bulk.carb, 1) + " g",
+          cutLine,
+          "",
+          "Catatan: Edukasi kebugaran dewasa sehat (bukan resep diet klinis). Evaluasi tren berat 2–3 minggu."
+        ].join("\n");
+      }
+      function showToast(msg) { elToast.textContent = msg; elToast.classList.add("show"); setTimeout(() => elToast.classList.remove("show"), 2200); }
+      document.getElementById("btnReset").addEventListener("click", function () { elSex.value = "L"; elBb.value = "70"; elTb.value = "172"; elAge.value = "25"; update(); showToast("Direset ke profil contoh E-Book (Pria 70 kg, 172 cm, 25 thn)"); });
+      document.getElementById("btnCopy").addEventListener("click", function () {
+        if (!lastSummaryText) { showToast("Perbaiki input terlebih dahulu."); return; }
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(lastSummaryText).then(() => showToast("Ringkasan hasil berhasil disalin!"), () => fallbackCopy(lastSummaryText)); }
+        else { fallbackCopy(lastSummaryText); }
+      });
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        try { document.execCommand("copy"); showToast("Ringkasan hasil berhasil disalin!"); } catch (e) { showToast("Gagal menyalin otomatis; pilih teks secara manual."); }
+        document.body.removeChild(ta);
+      }
+      [elSex, elBb, elTb, elAge].forEach(el => { el.addEventListener("input", update); el.addEventListener("change", update); });
+      update();
+    })();
+  </script>
+</body>
+</html>
